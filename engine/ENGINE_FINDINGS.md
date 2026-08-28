@@ -26,6 +26,20 @@ Track the design, build, real bugs found/fixed, and verification status of the n
 
 ---
 
+## PORTFOLIO ALLOCATOR -- LIVE SNAPSHOT, $1,000,000 CAPITAL (2026-08-27, post DLMM-native-IL fix + Meteora fee cross-verification)
+
+Real, live-refetched `node engine/lp/portfolio_allocator.js 1000000` run, captured as a dated snapshot for reference (NOT a standing/cached figure -- re-run the tool for a current number, this will drift with live TVL/fee data):
+
+**BLENDED PORTFOLIO: $3,067.95/day, 111.98% blended net APR on $1,000,000 total.**
+
+Per-venue allocation at this snapshot: Raydium WSOL/PUMP $60.9k (215.68% APR, $359.81/day), Orca SOL/HYPE $133.3k (56.79% APR, $207.32/day), Orca SOL/cbBTC $97.6k (41.85% APR, $111.94/day), Orca SOL/whETH $68.2k (29.30% APR, $54.77/day), Meteora SOL/USDC $240.0k -- capped at 40% of CLMM sleeve/4.71% of pool TVL (310.88% APR, $2,044.17/day), JLP $151.8k (12.42% APY, $51.64/day), Kamino (USDC) $128.2k (10.49% APY, $36.87/day), FLP.1 $120.0k -- capped, PROVISIONAL (61.27% APY, $201.43/day).
+
+Naive baseline (100% into Meteora SOL/USDC, no diversification) at this snapshot: 271.67% net APR, $7,442.88/day, but requiring 19.62% of that pool's entire live TVL -- the concentration cap this allocator exists to avoid. Naive 100%-into-best-passive-venue (FLP.1) baseline: $1,678.57/day.
+
+This is real, trailing/backward-looking data (last 24h-30d fee/volume windows), not a forward guarantee -- see the calculator/allocator files' own headers and this section's sibling entries above for the full disclosed methodology, caveats, and per-venue risk notes (Kamino bad-debt risk, FLP.1 short-window provisional status, CLMM IL/rebalance/concentration risk). No real capital has been deployed against this or any other figure in this file -- everything remains simulate-only per this project's standing DRY_RUN safety rule.
+
+---
+
 ## METEORA DLMM SWEEP -- 5TH CLMM POOL ADDED (2026-08-27, later same day)
 
 Real, live sweep of Meteora DLMM (Dynamic Liquidity Market Maker), the third major Solana CLMM-family
