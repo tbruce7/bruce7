@@ -43,7 +43,7 @@ function concentrationMultiplier(rangeWidthFrac) {
 function validatePositionInput(p) {
   const errors = [];
   if (!p.poolAddress || typeof p.poolAddress !== 'string') errors.push('missing string `poolAddress`');
-  if (!p.venue || !['orca', 'raydium'].includes(p.venue)) errors.push('`venue` must be "orca" or "raydium"');
+  if (!p.venue || !['orca', 'raydium', 'meteora'].includes(p.venue)) errors.push('`venue` must be "orca", "raydium", or "meteora"');
   if (!p.tokenA || !p.tokenB) errors.push('missing `tokenA`/`tokenB` symbols');
   if (typeof p.priceLower !== 'number' || typeof p.priceUpper !== 'number' || p.priceLower <= 0 || p.priceUpper <= p.priceLower) {
     errors.push('`priceLower`/`priceUpper` must be positive numbers with priceUpper > priceLower');

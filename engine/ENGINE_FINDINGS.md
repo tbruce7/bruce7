@@ -2060,3 +2060,85 @@ restarts, untouched.
 instruction-building, `simulateTransaction`, or broadcast code involved anywhere in
 `range_width_sweep.js`. `engine/run.js`, `engine/strategies/*.js`, and the live pm2-managed
 processes were not touched.
+
+## CLMM TRACKER DAEMON -- STANDING PM2 PROCESS BUILT AND STARTED (2026-08-27/28, same night, later)
+
+Built `engine/lp/clmm_tracker_daemon.js`, a real, standing, continuously-running, DRY_RUN-only
+observational loop that extends `pool_monitor.js` (previously only ever run as a one-off manual
+CLI invocation) into a 4th real pm2-managed process, registered and started as `clmm-tracker`,
+alongside the 3 pre-existing `engine-copytrade`/`fast-signal-prototype`/`venue-race-sim`.
+
+**What it tracks**: all 5 real CLMM pools this project has live coverage for (Raydium WSOL/PUMP,
+Orca SOL/HYPE, Orca SOL/cbBTC, Orca SOL/whETH, Meteora SOL/USDC -- extended from
+`pool_monitor.js`'s original 2-pool subset up to `capital_calculator.js`'s full 5-pool `POOLS`
+list). Each cycle: fetches real live price/TVL/24h-fee from each venue's own public indexer API
+(Raydium api-v3, Orca api v2, Meteora dlmm.datapi -- reusing the exact endpoints already verified
+live by `pool_monitor.js`/`capital_calculator.js`), updates a simulated +/-10%-range `Position`
+and the persisted `PositionLedger` (same `engine/lp/state/position_ledger.json`), evaluates
+`evaluateRebalanceTrigger()`/`evaluateHarvestTrigger()` (pure decision functions, no executor
+exists anywhere in this codebase for either decision to call), and appends one structured JSON row
+per pool to `engine/lp/logs/clmm_tracker_log.jsonl`.
+
+**Real, disclosed polling cadence chosen: 10 minutes** (`LP_TRACKER_POLL_INTERVAL_MS=600000`
+default). Reasoning: (1) this is now a genuinely standing, indefinite process making real HTTP
+calls to 3 separate free/unauthenticated public venue APIs across 5 pools every cycle -- at 10
+minutes that's 30 GET requests/hour total (~1 every 2 minutes on average), comfortably light real
+load, reusing the existing 3-attempt retry/backoff (`fetchWithRetry`) unchanged; (2) 10 minutes
+matches `rebalance_trigger.js`'s own `DEFAULT_OUT_OF_RANGE_MINUTES_THRESHOLD` (10 minutes) -- that
+trigger already treats "out of range under ~10 minutes" as noise/transient-wick territory, so
+polling meaningfully faster than the trigger's own noise floor would add log volume without
+changing any real decision; (3) this daemon is purely observational (no real-time action is ever
+taken on a poll result), so there is no latency-sensitive downstream consumer that would justify
+tighter polling.
+
+**Real pm2 registration**: inspected the 3 pre-existing processes first (`pm2 list` + `pm2 describe
+engine-copytrade` / `fast-signal-prototype` / `venue-race-sim`) to find their real registration
+pattern -- no `ecosystem.config.js` exists anywhere in this project; all 3 were registered via a
+plain ad-hoc `pm2 start <script> --name <name>` (interpreter `node`, fork mode, `exec cwd` = repo
+root, no `interpreter args`/`script args`). Matched that exact pattern for consistency:
+```
+pm2 start engine/lp/clmm_tracker_daemon.js --name clmm-tracker --cwd "C:\Users\Hector\solana-arb-bot"
+```
+
+**Real, live confirmation it's live and producing real data** -- `pm2 describe clmm-tracker` after
+~70 real seconds:
+```
+status              online
+restarts            0
+uptime              69s
+script path         C:\Users\Hector\solana-arb-bot\engine\lp\clmm_tracker_daemon.js
+```
+Real log line from `engine/lp/logs/clmm_tracker_log.jsonl` (first real cycle, all 5 pools):
+```
+{"pool":"Raydium WSOL/PUMP","currentPrice":22893.040439071992,"status":"in_range",
+ "ilUsd":0,"tvlUsd":1217122.54,"fee24hUsd":10948.27,
+ "ledger":{"cumulativeFeeIncomeUsd":27.825,"netReturnEstimateUsd":27.825,"cycleCount":22},
+ "rebalanceTrigger":{"shouldRebalance":false},"harvestTrigger":{"shouldHarvest":true}}
+{"pool":"Meteora SOL/USDC","currentPrice":107.01855170006723,"status":"in_range",
+ "tvlUsd":5099106.74,"fee24hUsd":46319.72,
+ "ledger":{"cumulativeFeeIncomeUsd":0,"cycleCount":1}}
+```
+Real, updated `engine/lp/state/position_ledger.json` entry for Raydium WSOL/PUMP after this run
+(`lastCheckedAt` advanced to the live poll timestamp, `cycleCount` 22, `cumulativeFeeIncomeUsd`
+27.825, `rebalanceCount`/`harvestCount` both still 0 -- no real action ever taken, decisions only
+ever logged):
+```
+"lastCheckedAt": "2026-08-28T03:52:46.344Z", "lastStatus": "in_range",
+"cumulativeFeeIncomeUsd": 27.825042683847656, "cycleCount": 22,
+"netReturnEstimateUsd": 27.825042683847656, "rebalanceCount": 0, "harvestCount": 0
+```
+
+**Pre-existing 3 processes verified untouched** -- `pm2 list` before and after: `engine-copytrade`
+(pid 11500), `fast-signal-prototype` (pid 3160), `venue-race-sim` (pid 14036) all `online`, `0`
+restarts, uptime continuous (~22h, unbroken) throughout this task -- same PIDs before and after
+`clmm-tracker` was registered and started.
+
+**Safety held, explicitly re-verified**: grepped the daemon file and its full import chain
+(`position_model.js`, `position_ledger.js`, `rebalance_trigger.js`, `harvest_trigger.js`,
+`core/rpc_retry.js`) for `Keypair`/`sendTransaction`/`sendAndConfirm`/`PRIVATE_KEY`/`SECRET_KEY`/
+`KEYPAIR` -- zero real matches (only this file's own header-comment prose mentioning those terms
+to disclose their absence). No wallet, no signer, no instruction-building, no
+`simulateTransaction`/broadcast call exists anywhere in `clmm_tracker_daemon.js` or anything it
+imports. `engine/lp/instructions/*.js` (the real Orca/Raydium instruction builders) are never
+imported by this daemon. `engine/run.js`, `engine/strategies/*.js`, and the live copy-trading path
+were not touched.

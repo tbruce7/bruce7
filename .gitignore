@@ -23,6 +23,7 @@ bruce.log
 # files (TIER_FINDINGS.md, RULEBOOK.md, ENGINE_FINDINGS.md) are the real
 # durable record and ARE tracked.
 engine/state/
+engine/lp/state/
 detector/*_state.json
 detector/*.bak
 detector/*.bak.*
