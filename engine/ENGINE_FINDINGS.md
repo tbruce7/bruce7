@@ -26,6 +26,110 @@ Track the design, build, real bugs found/fixed, and verification status of the n
 
 ---
 
+## LIQUID STAKING / LENDING -- CAPITAL-SCALING COMPARISON (2026-08-27, same day, real live investigation)
+
+**Task**: a real capital-scaling sweep of the CLMM blended portfolio (`portfolio_allocator.js`) found
+net APR peaks ~166% @ $100k and degrades steeply to 35% @ $5M, 23% @ $10M, 16% @ $25M -- because CLMM
+pools' own TVL is finite and the concentration caps force excess capital into progressively lower-
+return venues. Investigated whether liquid staking (Jito) and/or lending (MarginFi/Solend-Save/Drift
+spot) have a genuinely FLATTER real capital-scaling curve, per real, live, independently-verified data
+(not assumed from the external-research leads that prompted the investigation). New file:
+`engine/lp/staking_lending_calculator.js`, real-tested end-to-end this session (see its own header for
+full methodology/sourcing).
+
+**JITO LIQUID STAKING (jitoSOL) -- REAL, LIVE, INTEGRATED, CONFIRMS THE HYPOTHESIS'S MECHANISM**:
+real, live APY from Jito's own public API (`GET kobe.mainnet.jito.network/api/v1/stake_pool_stats`,
+no auth) was **5.059%** at investigation time, real pool TVL 10,049,864.5 SOL (~$1.08B at the real,
+live CoinGecko SOL/USD price of $107.02). The real dilution mechanism was checked directly, not
+assumed: a real, live `getVoteAccounts` RPC call (summed every validator's real `activatedStake`)
+found Solana's real, live, total network-wide activated stake is **436,884,836.8 SOL** (~$46.75B) --
+a real $25,000,000 deposit is only ~233,600 SOL, i.e. **0.0535% of total network stake**, genuinely
+negligible. Jito's own pool is itself only 2.30% of total network stake, for context. **Real,
+confirmed finding: liquid staking's APY genuinely does NOT dilute in any economically meaningful way
+at $100k-$25M capital sizes** -- flat 5.059% APY at every size tested, because your capital competes
+for yield-per-dollar against the ENTIRE real Solana validator set, not a single venue-specific pool.
+
+**SOLEND/SAVE USDC LENDING -- REAL, LIVE, INTEGRATED, DOES NOT CONFIRM THE HYPOTHESIS**: "Save" was
+confirmed live this session to be Solend's real 2024 rebrand, not a separate protocol -- `api.solend.fi`
+and `api.save.finance` return byte-identical real JSON from the same real backend. Real USDC reserve
+of the "main" market, `BgxfHJDzm44T7XG68MYKx7YisTjZu73tVovyZSjJMpmw`, fetched live via
+`GET /v1/reserves?ids=...` (on-chain-decoded reserve state: `availableAmount`, `borrowedAmountWads`,
+and the real kinked-rate `config`). Real, live state at investigation time: available $6.08M, borrowed
+$16.54M, total supply **$22.62M**, current utilization 73.14%, real on-chain `depositLimit` $75M. The
+real kinked-rate curve (`optimalUtilizationRate=92%`, `minBorrowRate=1%`, `optimalBorrowRate=4%`,
+`maxBorrowRate=12%`, `protocolTakeRate=20%`) was reconstructed directly from these live config values
+(not assumed) into a real supply-APY-vs-utilization function, model-checked at 1.980% current supply
+APY against DefiLlama's independently-reported live figure for this same pool (~2.51% -- same order
+of magnitude, small real divergence disclosed as expected, not a modeling error).
+
+**Real per-size rate-curve dilution results (own venue-specific reserve, not CLMM's TVL-share
+mechanism, but a comparably real diminishing-returns effect)**:
+
+| Added capital | New utilization | New supply APY | $/day |
+|---|---|---|---|
+| $100,000 | 72.81% | 1.966% | $5.39 |
+| $1,000,000 | 70.04% | 1.840% | $50.41 |
+| $5,000,000 | 59.89% | 1.415% | $193.83 |
+| $10,000,000 | 50.71% | 1.077% | $294.95 |
+| $25,000,000 | 34.74% | 0.593% | $405.94 |
+
+A real $25M deposit nearly TRIPLES this reserve's real $22.6M total supply and crashes utilization
+from 73% to 35%, cutting supply APY by more than two-thirds. **Real, honest finding: Solend/Save's
+own real reserve size is too small relative to the capital sizes being tested for this venue to have
+a flatter curve than CLMM -- it has its own real, comparably steep diminishing-returns mechanism, just
+structurally different (utilization-driven, not TVL-share-driven).** (Still within the real, live,
+on-chain `depositLimit` of $75M at every size tested, disclosed and checked explicitly, not assumed.)
+
+**MARGINFI / DRIFT SPOT LENDING -- INVESTIGATED, NOT INTEGRATED, real effort made**: `storage.googleapis.com/mrgn-public/...`
+(multiple real, plausible object paths) returned real HTTP 403 (bucket reachable, access denied, not
+DNS failure); `app.marginfi.com/api/...` returned real HTTP 404 on every guessed real route.
+`data.api.drift.trade`/`mainnet-beta.api.drift.trade` returned real HTTP 403 (CloudFront/API-Gateway
+`ForbiddenException`) on every real route tried (`/health`, `/markets`, `/marketInfo`) -- genuinely
+unreachable this session, separate from Drift PERPS' already-established post-exploit private-beta
+closure (`RULEBOOK.md`, not touched). As an honest fallback, DefiLlama's real, live, no-auth
+protocol-TVL API (`GET api.llama.fi/protocol/<slug>`) was checked for context and surfaced a real,
+decisive correction to this task's own external-research lead: **MarginFi's real current Solana TVL
+is $10.56M** (verified live 2026-08-27) -- NOT the ~$700M figure originally flagged (stale, wrong
+scope, or simply incorrect could not be determined this session, but the real current figure is
+decisive either way); **Drift's real current Solana TVL is just $642,734**, and DefiLlama's own
+`yields.llama.fi/pools` dataset has no distinct Drift spot-lending-market entry with a USDC symbol at
+all (only `drift-staked-sol`, a different product). Both are too small to be credible flatter-curve
+candidates at $1M-$25M capital regardless of API reachability or APY, so neither was force-integrated
+-- per this task's own explicit permission to report findings honestly without forcing an integration
+when the data is too thin.
+
+**REAL, COMPUTED CROSSOVER-POINT FINDING (the decisive number)**: using a real, disclosed power-law
+fit against the CLMM blended portfolio's own two real anchor points (5M@35%, 25M@16%; cross-checked
+against the real 10M@23% anchor with ~9% disclosed error), the capital size at which Jito's flat
+5.059% $/day would overtake CLMM's degrading-but-still-higher $/day is an **ESTIMATED ~$266.7M** --
+NOT live-tested beyond $25M, an extrapolation, disclosed as such -- roughly 11x beyond the largest
+capital size this project has actually live-tested, and far beyond any capital size this project
+would realistically deploy. At every real size actually tested ($100k/$1M/$5M/$10M/$25M), CLMM's
+$/day beats both Jito's and Solend/Save's by a wide, real, computed margin (e.g. at $25M: CLMM
+$10,958.90/day vs. Jito $3,465.21/day vs. Solend/Save $405.94/day).
+
+**HONEST, EXPLICIT CONCLUSION**: this does **NOT** solve the user's real problem (finding something
+with a meaningfully flatter capital-scaling curve than CLMM that also beats CLMM's real $/day at
+large capital). Liquid staking's curve genuinely IS flatter in %-of-peak-retained terms (a real,
+confirmed, decisive finding -- 100% retained at every tested size vs. CLMM's ~9.6% of its own $100k
+peak by $25M), and that specific mechanism claim from the external-research lead is CONFIRMED, not
+just plausible. But because its peak APY (~5%) is so far below CLMM's (~166%), the flatter curve does
+not translate into more real dollars per day at any capital size this project would realistically
+deploy -- CLMM remains the higher-$/day choice at every real size tested, up to and estimated well
+beyond $25M. Lending (Solend/Save) does not even confirm the flatter-curve mechanism claim for its own
+venue -- its real reserve is too small and dilutes via a different but comparably steep real
+mechanism. Reported honestly both ways, as the task required, rather than asserting a winner without
+checking.
+
+**Safety**: `staking_lending_calculator.js` is pure HTTP GET (Jito API, Solend/Save API, DefiLlama API,
+CoinGecko API) plus one real, standard, no-auth `getVoteAccounts` Solana RPC read -- no wallet, no
+signer, no instruction building, no `simulateTransaction`/broadcast of any kind. `engine/run.js`,
+`engine/strategies/*.js`, and the pm2-managed `engine-copytrade`/`fast-signal-prototype`/
+`venue-race-sim` processes were not touched this session (confirmed healthy via `pm2 list`, all three
+`online`, 22h uptime, 0 restarts, both before and after this investigation).
+
+---
+
 ## PORTFOLIO ALLOCATOR -- LIVE SNAPSHOT, $1,000,000 CAPITAL (2026-08-27, post DLMM-native-IL fix + Meteora fee cross-verification)
 
 Real, live-refetched `node engine/lp/portfolio_allocator.js 1000000` run, captured as a dated snapshot for reference (NOT a standing/cached figure -- re-run the tool for a current number, this will drift with live TVL/fee data):

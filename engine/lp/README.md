@@ -921,3 +921,46 @@ No wallet, signer, instruction-building, or `simulateTransaction`/broadcast code
 at all -- pure HTTP GET (reusing `capital_calculator.js`'s own exported `fetchPool`/
 `fetchDexScreenerPriceChange`) + math. `engine/run.js`, `engine/strategies/*.js`, and the live
 pm2-managed processes were not touched.
+
+## Liquid staking / lending capital-scaling comparison (2026-08-27, same day): `staking_lending_calculator.js` -- standalone, real-live-data CLI, read-only
+
+`staking_lending_calculator.js` is a standalone CLI: `node engine/lp/staking_lending_calculator.js
+[capitalUsd]` (omits to a sweep of $100k/$1M/$5M/$10M/$25M, matching `portfolio_allocator.js`'s own
+CLMM capital-scaling sweep sizes). Built to honestly investigate whether liquid staking (Jito) and/or
+on-chain USDC lending (Solend/Save) have a genuinely FLATTER real capital-scaling curve than the
+CLMM portfolio's already-established one (166% net APR @ $100k degrading to 16% @ $25M) -- see
+`engine/ENGINE_FINDINGS.md`'s "LIQUID STAKING / LENDING -- CAPITAL-SCALING COMPARISON" entry for the
+full real numbers, methodology, and honest conclusion. Summary:
+
+- **Jito liquid staking (jitoSOL)**: real, live APY from Jito's own public API
+  (`kobe.mainnet.jito.network/api/v1/stake_pool_stats`), ~5.06% at investigation time. Real, computed
+  (not asserted) dilution check via a live `getVoteAccounts` RPC call summing every validator's real
+  `activatedStake` (~436.9M SOL network-wide) confirms even a real $25M deposit is only ~0.053% of
+  total network stake -- genuinely flat/negligible dilution at every capital size tested. This
+  CONFIRMS the external-research hypothesis's core mechanism.
+- **Solend/Save USDC lending** (main market reserve `BgxfHJDzm44T7XG68MYKx7YisTjZu73tVovyZSjJMpmw`;
+  "Save" confirmed live this session to be Solend's rebrand, not a separate protocol -- `api.solend.fi`
+  and `api.save.finance` return byte-identical real data): real, live on-chain reserve state +
+  kinked-rate config reconstructed into a real supply-APY-vs-utilization curve. This reserve is only
+  ~$22.6M real total supply -- a real $25M deposit nearly triples it and crashes utilization/supply
+  APY, a real (differently-shaped but comparably steep) diminishing-returns effect of its own. Does
+  NOT confirm the flatter-curve hypothesis for this venue.
+- **MarginFi / Drift spot lending**: investigated, NOT integrated -- both real, direct APIs were
+  unreachable this session (MarginFi: real 403s off its public GCS bucket/app API routes; Drift: real
+  403s off its data-API hosts). DefiLlama's real, live protocol-TVL API was used as an honest
+  fallback context check and surfaced a real, decisive, disclosed correction to this task's own lead:
+  MarginFi's real current Solana TVL is $10.56M (not ~$700M), and Drift's is $642,734 -- both too
+  small to be credible flatter-curve candidates at the $1M-$25M sizes tested here, independent of
+  their APY.
+- **Real, honest bottom line**: Jito's curve IS meaningfully flatter (100% of peak retained at every
+  size vs. CLMM's ~9.6% by $25M), but its peak APY (~5%) is so far below CLMM's (~166%) that the real,
+  computed $/day crossover point is an ESTIMATED ~$267M of capital (power-law extrapolation of CLMM's
+  own real 5M/10M/25M anchor points, not live-tested beyond $25M) -- roughly 11x beyond the largest
+  size this project has actually tested. At every real capital size this project would realistically
+  deploy, CLMM's degraded-but-still-much-higher curve wins in raw $/day. This does not solve the
+  "beat CLMM's real $/day at large capital" problem, even though it does satisfy the literal
+  "flatter curve" framing.
+
+No wallet, signer, instruction-building, or `simulateTransaction`/broadcast code exists in this file
+at all -- pure HTTP GET + a real `getVoteAccounts` RPC read + math. `engine/run.js`,
+`engine/strategies/*.js`, and the live pm2-managed processes were not touched.
