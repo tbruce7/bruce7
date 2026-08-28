@@ -1,0 +1,825 @@
+{
+  "sustained": [
+    {
+      "mint": "HVRtNeFPrDcAA9Yu3WrTEdCsTLGJiYDiQbqjg3efpump",
+      "symbol": "CUBEMAN",
+      "maxRun": 3,
+      "pct": -99.69124698160279,
+      "elapsedHrs": 52.05726555555555
+    },
+    {
+      "mint": "vRseBFqTy9QLmmo5qGiwo74AVpdqqMTnxPqWoWMpump",
+      "symbol": "Verse",
+      "maxRun": 8,
+      "pct": -1.8493132964574948,
+      "elapsedHrs": 62.05726555555555
+    },
+    {
+      "mint": "4zEh89StirBvyHgiphKHNYAi8Fa6FVzVZjNUffcQpump",
+      "symbol": "Jackie",
+      "maxRun": 4,
+      "pct": -69.5081869758435,
+      "elapsedHrs": 79.05726555555556
+    },
+    {
+      "mint": "8XtRWb4uAAJFMP4QQhoYYCWR6XXb7ybcCdiqPwz9s5WS",
+      "symbol": "ALON",
+      "maxRun": 3,
+      "pct": -3.698055607599012,
+      "elapsedHrs": 56.05726555555555
+    },
+    {
+      "mint": "FCR5PjritfaxoYwwDzrYybCKoN3pJDjQ6gNcsymkpump",
+      "symbol": "Rigby",
+      "maxRun": 3,
+      "pct": -84.08965508192556,
+      "elapsedHrs": 60.05726555555555
+    },
+    {
+      "mint": "4tnZ57E3oWjaZKSQY1iwgqiD8ivAGk5TambivhTYpump",
+      "symbol": "GMEBULL",
+      "maxRun": 3,
+      "pct": -92.12265263183215,
+      "elapsedHrs": 100.05726555555556
+    },
+    {
+      "mint": "7V6Sk63y8Rr1MvcN5mYNp61wgFhy4EeQg5gUASk9pump",
+      "symbol": "HBULL",
+      "maxRun": 3,
+      "pct": -14.162995299090998,
+      "elapsedHrs": 56.05726555555555
+    },
+    {
+      "mint": "FeMbDoX7R1Psc4GEcvJdsbNbZA3bfztcyDCatJVJpump",
+      "symbol": "three",
+      "maxRun": 3,
+      "pct": -99.99560327289188,
+      "elapsedHrs": 22.057265555555556
+    },
+    {
+      "mint": "FMqh9mqR6drPZqqW6wPqLHxX4rqNDWGhYLaMfoaJpump",
+      "symbol": "world",
+      "maxRun": 3,
+      "pct": 17.862629892926215,
+      "elapsedHrs": 61.05726555555555
+    },
+    {
+      "mint": "CniPCE4b3s8gSUPhUiyMjXnytrEqUrMfSsnbBjLCpump",
+      "symbol": "pwease",
+      "maxRun": 5,
+      "pct": -4.916398505693365,
+      "elapsedHrs": 57.05726555555555
+    },
+    {
+      "mint": "HxP7JrxQaBriaGTJ6PRWRnNfwEt7vzFmh5XmQY8Qpump",
+      "symbol": "AHS",
+      "maxRun": 7,
+      "pct": 53373.634428943005,
+      "elapsedHrs": 31.057265555555556
+    },
+    {
+      "mint": "FeSENori1vjgUYP63oPPeNJtjXeLpm9sht8UN2k4pump",
+      "symbol": "L$L",
+      "maxRun": 3,
+      "pct": 2.641141647013525,
+      "elapsedHrs": 72.05726555555556
+    },
+    {
+      "mint": "CBKUGz97z4fu7Y4tRdELsm7Mg36qRocRwjZkrw2vpump",
+      "symbol": "BRL",
+      "maxRun": 4,
+      "pct": 20.479359883615203,
+      "elapsedHrs": 65.05726555555556
+    },
+    {
+      "mint": "4W9nkDkmhVokuv84yeNkSMHQxh1Ta35GMkYMsACbpump",
+      "symbol": "PEPONK",
+      "maxRun": 12,
+      "pct": 116.37253355666616,
+      "elapsedHrs": 71.05726555555556
+    },
+    {
+      "mint": "98KqVYXFNeAC5SuvmC2PXcf6e5dXcqh4nJiGKiCmpump",
+      "symbol": "Bella",
+      "maxRun": 5,
+      "pct": -89.19332236485788,
+      "elapsedHrs": 80.05726555555556
+    },
+    {
+      "mint": "M4GsCVqGF7F7smRNoLmMczdm36YBrzh2pBUYoe1pump",
+      "symbol": "AU",
+      "maxRun": 4,
+      "pct": 0.38692069853003974,
+      "elapsedHrs": 84.05726555555556
+    },
+    {
+      "mint": "AtJ351dUKdWz8MP1pQCK5UxyVqdkjyr61vXCgegQpump",
+      "symbol": "ANTE",
+      "maxRun": 3,
+      "pct": -1.9238028512424648,
+      "elapsedHrs": 66.05726555555556
+    },
+    {
+      "mint": "4M9go1qf8kebbQ6Z4BCgUhj9E5dqdLYhJ76xsdj3pump",
+      "symbol": "Sahere",
+      "maxRun": 3,
+      "pct": -7.09826771216945,
+      "elapsedHrs": 57.05726555555555
+    },
+    {
+      "mint": "4MrsXQzaosYNyFd4wKDvgnC5xRtRqgXRrijFTGj9pump",
+      "symbol": "NORMIE",
+      "maxRun": 5,
+      "pct": -30.91097423868933,
+      "elapsedHrs": 78.05726555555556
+    },
+    {
+      "mint": "66nn9NCnpZDao7C29REmERZw1PSVqENGuBfahBKcpump",
+      "symbol": "Timofei",
+      "maxRun": 4,
+      "pct": -99.99856630855517,
+      "elapsedHrs": 99.05726555555556
+    },
+    {
+      "mint": "Bhu2wBWxfWkRJ6pFn5NodnEvMCqj9DLfCU5qMvt7pump",
+      "symbol": "CHATOSHI",
+      "maxRun": 3,
+      "pct": -0.9046116060198547,
+      "elapsedHrs": 41.05726555555555
+    }
+  ],
+  "oneOff": [
+    {
+      "mint": "EfgEGG9PxLhyk1wqtqgGnwgfVC7JYic3vC9BCWLvpump",
+      "symbol": "GYAT",
+      "maxRun": 1,
+      "pct": 2.088931026656602,
+      "elapsedHrs": 26.057265555555556
+    },
+    {
+      "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+      "symbol": "Ban",
+      "maxRun": 2,
+      "pct": 6.821047542090691,
+      "elapsedHrs": 47.05726555555555
+    },
+    {
+      "mint": "AK9yVoXKK1Cjww7HDyjYNyW5FujD3FJ2xbjMUStspump",
+      "symbol": "$SITCOM",
+      "maxRun": 1,
+      "pct": 0,
+      "elapsedHrs": 15.057265555555556
+    },
+    {
+      "mint": "7TMesbK1sXPBFuj9xHiGcAJJZjZPhVW6FTCMU1yPpump",
+      "symbol": "ARNIE",
+      "maxRun": 1,
+      "pct": -99.75248387659055,
+      "elapsedHrs": 75.05726555555556
+    },
+    {
+      "mint": "5t6wLCSzrdrmnnk5qSL2tQAtXXxFxFieK53uqBYwpump",
+      "symbol": "SOLANA",
+      "maxRun": 1,
+      "pct": -99.21356606036532,
+      "elapsedHrs": 99.05726555555556
+    },
+    {
+      "mint": "9w6fEsK4fpWBY2TV2jT6xdUCGdp36y3xcKoPCmMNpump",
+      "symbol": "Nubby",
+      "maxRun": 1,
+      "pct": -29.94038225495354,
+      "elapsedHrs": 102.05726555555556
+    },
+    {
+      "mint": "BtUiqGdsW3H47yvtyKSLhQfzVpwov3wyYY6qssU9pump",
+      "symbol": "reptilecoin",
+      "maxRun": 1,
+      "pct": 7014.724553055006,
+      "elapsedHrs": 99.05726555555556
+    },
+    {
+      "mint": "D6ytjMdBBPoV8nsRHJhvrkpwF7sgVBYd7PufkRHNpump",
+      "symbol": "CASHCOW",
+      "maxRun": 2,
+      "pct": -99.97512532061155,
+      "elapsedHrs": 100.05726555555556
+    },
+    {
+      "mint": "CqzPRUiHspvG4iB7LEsimyjwVWL1yx1sTBkSiMBVpump",
+      "symbol": "CashCat",
+      "maxRun": 1,
+      "pct": -1.8633961241360673,
+      "elapsedHrs": 88.05726555555556
+    },
+    {
+      "mint": "3HfLqhtF5hR5dyBXh6BMtRaTm9qzStvEGuMa8Gx6pump",
+      "symbol": "buidl",
+      "maxRun": 1,
+      "pct": -99.77340208002502,
+      "elapsedHrs": 41.05726555555555
+    },
+    {
+      "mint": "4FdojUmXeaFMBG6yUaoufAC5Bz7u9AwnSAMizkx5pump",
+      "symbol": "core",
+      "maxRun": 1,
+      "pct": 23.34523828729996,
+      "elapsedHrs": 77.05726555555556
+    },
+    {
+      "mint": "3qq54YqAKG3TcrwNHXFSpMCWoL8gmMuPceJ4FG9npump",
+      "symbol": "CLANKER",
+      "maxRun": 2,
+      "pct": -97.85979005627574,
+      "elapsedHrs": 49.05726555555555
+    },
+    {
+      "mint": "89gZQFtEe3RJctXghdbEmht8SV2vQvcN4DNyjmappump",
+      "symbol": "HORSE",
+      "maxRun": 2,
+      "pct": -40.410769888529536,
+      "elapsedHrs": 81.05726555555556
+    },
+    {
+      "mint": "BQDTXj9bvYRY9hksEmnXVMxsPu5VwFDW3bwiXpiDpump",
+      "symbol": "Sagawa",
+      "maxRun": 1,
+      "pct": -57.096459621169544,
+      "elapsedHrs": 102.05726555555556
+    },
+    {
+      "mint": "3xME7pwm8DAoEHLoPnXciHAU6nNZz7DT2A4QXfYTpump",
+      "symbol": "MOMMY",
+      "maxRun": 1,
+      "pct": -47.50761200521967,
+      "elapsedHrs": 93.05726555555556
+    },
+    {
+      "mint": "3ME1VBnWV6qdCSrKNndCqteS6LHRoM4nFcV99AeHpump",
+      "symbol": "Pedro",
+      "maxRun": 1,
+      "pct": -50.13476020610384,
+      "elapsedHrs": 102.05726555555556
+    },
+    {
+      "mint": "8Bn864F5AkghQVLxthwUz9N4HbLgYf7Ei7VSY9Fipump",
+      "symbol": "BNIGGA",
+      "maxRun": 1,
+      "pct": 0,
+      "elapsedHrs": 93.05726555555556
+    },
+    {
+      "mint": "UWUy7J86LUiBv5SjAUZ53LMGhtnqvbQ7QNSSkyupump",
+      "symbol": "UwU",
+      "maxRun": 1,
+      "pct": -10.824495669564305,
+      "elapsedHrs": 100.05726555555556
+    },
+    {
+      "mint": "AxmfsB1bSjCrxaNRToRNpZ1CibivDzFdja75PdNKpump",
+      "symbol": "PatriotX",
+      "maxRun": 1,
+      "pct": -16.148130949616903,
+      "elapsedHrs": 58.05726555555555
+    },
+    {
+      "mint": "Fa1j2XLpo38mv4K2sDS3siAidAVXtWg4cAnyKA1pump",
+      "symbol": "TungJimo",
+      "maxRun": 1,
+      "pct": 0,
+      "elapsedHrs": 102.05726555555556
+    },
+    {
+      "mint": "2ZsMA5B5qoWzpks2NNRo1uHGbRUziz4p75f2rMwmpump",
+      "symbol": "SSS",
+      "maxRun": 1,
+      "pct": -52.155526640186274,
+      "elapsedHrs": 83.05726555555556
+    },
+    {
+      "mint": "HztMC7xr2j6ngpfWbYsF5xnRZkgouDXQ5rVis3C3pump",
+      "symbol": "ORCESTR",
+      "maxRun": 1,
+      "pct": 6.203812483419861,
+      "elapsedHrs": 9.057265555555556
+    },
+    {
+      "mint": "EW6QSZe8PjGD4Unw7X6hWxgtkzHASZ4FhRfNQmHDpump",
+      "symbol": "Outdex",
+      "maxRun": 2,
+      "pct": -19.581508233496745,
+      "elapsedHrs": 100.05726555555556
+    },
+    {
+      "mint": "G9j8WWDeJXZdvwQgP82ooDuHmpc3Gy8NCSins71Lpump",
+      "symbol": "BULLCAT",
+      "maxRun": 1,
+      "pct": -88.67657828748223,
+      "elapsedHrs": 101.05726555555556
+    },
+    {
+      "mint": "Ge87EtsjwRQbHaqQmKRno69RFTwh9bfSsm99XNxTpump",
+      "symbol": "Jimothy",
+      "maxRun": 2,
+      "pct": -99.99486769409981,
+      "elapsedHrs": 46.05726555555555
+    },
+    {
+      "mint": "2Gt16sPz97kjvVXAz7aRbKG718hmY9HiyboieZKBpump",
+      "symbol": "DEGEN",
+      "maxRun": 1,
+      "pct": -38.10960175651011,
+      "elapsedHrs": 80.05726555555556
+    },
+    {
+      "mint": "8wxkvAfEns76yBzu4MnbV7VnXWjg3iDPA9uwAQ6cpump",
+      "symbol": "SOLANGELES",
+      "maxRun": 1,
+      "pct": -17.030841373512274,
+      "elapsedHrs": 94.05726555555556
+    },
+    {
+      "mint": "6Z6qeAuA45G8RrxG7hjZVdPHn1rNHtedJy9WAXg9pump",
+      "symbol": "Tilly",
+      "maxRun": 1,
+      "pct": -43.9158536407652,
+      "elapsedHrs": 52.05726555555555
+    },
+    {
+      "mint": "HEZTzupnyVebcpJ2PZem4DkStCdpdZCAENy7aUexpump",
+      "symbol": "FRED",
+      "maxRun": 1,
+      "pct": -95.46702082625866,
+      "elapsedHrs": 99.05726555555556
+    },
+    {
+      "mint": "DdGQ5ocQg2CpaNjnZyC5P9UT5e167yB13A74DbZVpump",
+      "symbol": "XCHAT",
+      "maxRun": 1,
+      "pct": -2.01718410405745,
+      "elapsedHrs": 73.05726555555556
+    },
+    {
+      "mint": "FtUEW73K6vEYHfbkfpdBZfWpxgQar2HipGdbutEhpump",
+      "symbol": "titcoin",
+      "maxRun": 2,
+      "pct": 3858.7986135117085,
+      "elapsedHrs": 12.057265555555556
+    },
+    {
+      "mint": "54meDtup2K7pqyhUK24AymoLzMPtrkhNTbEzQ6gSpump",
+      "symbol": "BABYSOL",
+      "maxRun": 1,
+      "pct": -4.495828340594234,
+      "elapsedHrs": 100.05726555555556
+    },
+    {
+      "mint": "7EKiUxCj2HbgELouKKVdnHstQG65TUnBsn7TNjtXuhat",
+      "symbol": "SAAR",
+      "maxRun": 1,
+      "pct": 18.0245485636797,
+      "elapsedHrs": 40.05726555555555
+    },
+    {
+      "mint": "3BeJ9zCgQhaqKMu2HgKJ79yQBChD1Pf3hPwRX44fpump",
+      "symbol": "CB",
+      "maxRun": 1,
+      "pct": -2.6518225193936833,
+      "elapsedHrs": 121.05726555555556
+    },
+    {
+      "mint": "6hKk9ymYMejWURC1GhKj66Rwcn6VNnHHe1E3JgE4pump",
+      "symbol": "GHOSTI",
+      "maxRun": 2,
+      "pct": -28.721245778990276,
+      "elapsedHrs": 47.05726555555555
+    },
+    {
+      "mint": "Dm8g1s9t28bynXtGizmCTrJkWHk3UrriwRX2QChRpump",
+      "symbol": "Goku",
+      "maxRun": 1,
+      "pct": -34.361152053729434,
+      "elapsedHrs": 97.05726555555556
+    },
+    {
+      "mint": "GwZvGvVzjWTL1mvpw55KQWztTQvWo3B6ew16N2aspump",
+      "symbol": "Bison",
+      "maxRun": 1,
+      "pct": -15.259019148808454,
+      "elapsedHrs": 44.05726555555555
+    },
+    {
+      "mint": "B5xwCQUKfx8BJZsgvuBvW6XgrxtkqLTrDEAYjpLJpump",
+      "symbol": "PAC",
+      "maxRun": 1,
+      "pct": 0,
+      "elapsedHrs": 4.0572655555555555
+    },
+    {
+      "mint": "42cXQvAAr7hcPBPWAS4ocVtDyeJ4Fa6gRR2uG4gppump",
+      "symbol": "TBB",
+      "maxRun": 2,
+      "pct": 122.07896973334135,
+      "elapsedHrs": 57.05726555555555
+    },
+    {
+      "mint": "6PkDr62LVXDLajbqi2P4PUkxHy5CQsENx3fNXLN4pump",
+      "symbol": "Ricky",
+      "maxRun": 1,
+      "pct": -58.086693674395875,
+      "elapsedHrs": 100.05726555555556
+    },
+    {
+      "mint": "28qK5EDy7RrUxNmXFi94hqhWUpQeftccaLQuMZ5iGQqv",
+      "symbol": "SATO",
+      "maxRun": 1,
+      "pct": -0.47446687112190267,
+      "elapsedHrs": 85.05726555555556
+    },
+    {
+      "mint": "4NBTf8PfLH4oLFnwf3knv46FY9i5oXjDxffCetXRpump",
+      "symbol": "YzY",
+      "maxRun": 2,
+      "pct": -4.5029930163770615,
+      "elapsedHrs": 74.05726555555556
+    },
+    {
+      "mint": "6BQjp7nPMZNkstxdw2UFH1gf76cGmNuR3bTmSbgxpump",
+      "symbol": "SUMMER",
+      "maxRun": 1,
+      "pct": -99.71174004192872,
+      "elapsedHrs": 52.05726555555555
+    },
+    {
+      "mint": "25okNXRjYJC4nwyg84e1tV5VAuCJT8CYe1tJJYoFqJnw",
+      "symbol": "GTAVI",
+      "maxRun": 1,
+      "pct": 1.1146223704859815,
+      "elapsedHrs": 87.05726555555556
+    },
+    {
+      "mint": "BEvtAzy9pqrG7WhLD62ZYoMMYj92r7qzvdiYaJRzpump",
+      "symbol": "shrimple",
+      "maxRun": 1,
+      "pct": -84.12975012389889,
+      "elapsedHrs": 93.05726555555556
+    },
+    {
+      "mint": "HyDKNdnhZNVYQMruBevbNsUWruA9STmAQrS4srXApump",
+      "symbol": "ALLINDOGE",
+      "maxRun": 2,
+      "pct": -3.0295622174126735,
+      "elapsedHrs": 100.05726555555556
+    },
+    {
+      "mint": "8doS8nzmgVZEaACxALkbK5fZtw4UuoRp4Yt8NEaXfDMb",
+      "symbol": "$WAFFLES ",
+      "maxRun": 2,
+      "pct": -99.94451793832698,
+      "elapsedHrs": 9.057265555555556
+    },
+    {
+      "mint": "7VuK3QBoGyJeWio9RhNDWr7VhWrMAGrC5Tk1XJ3pump",
+      "symbol": "AnsemGirls",
+      "maxRun": 1,
+      "pct": -34.694956705664616,
+      "elapsedHrs": 101.05726555555556
+    },
+    {
+      "mint": "84JwffevVW4McuAiTBm5avGA7WXQWTfiTtJTzkgSpump",
+      "symbol": "Cate",
+      "maxRun": 1,
+      "pct": -1.2019353195823763,
+      "elapsedHrs": 18.057265555555556
+    },
+    {
+      "mint": "FWMMg2LhqbP7FhZynFLTmfYFjbMxSkApJojTMw2Epump",
+      "symbol": "FRED",
+      "maxRun": 1,
+      "pct": -29.050973891421474,
+      "elapsedHrs": 101.05726555555556
+    },
+    {
+      "mint": "6VsdNhpjYciuLbTJjTgn1GLZyNxnFRAJn5w96StRoqZL",
+      "symbol": "DELULU",
+      "maxRun": 1,
+      "pct": -4.821545769915916,
+      "elapsedHrs": 101.05726555555556
+    },
+    {
+      "mint": "7UTubJ3W6JWwLUj82B9LgHFDmc8wFWtSNLis6u8epump",
+      "symbol": "Lckd",
+      "maxRun": 1,
+      "pct": -9.986843942701311,
+      "elapsedHrs": 14.057265555555556
+    },
+    {
+      "mint": "8fnCpW5dnZugskAV7KaVy2R6XvThF8zdSDWGkFg77pa5",
+      "symbol": "chiikawa",
+      "maxRun": 1,
+      "pct": -12.831346912743658,
+      "elapsedHrs": 93.05726555555556
+    },
+    {
+      "mint": "3zbaboajDtmsu6EKBiT5d3BmbTMLyFXbgwkKSoZMpump",
+      "symbol": "Argos",
+      "maxRun": 1,
+      "pct": -85.59389010581572,
+      "elapsedHrs": 79.05726555555556
+    },
+    {
+      "mint": "J9zjM2nn4DBYpFy3qrReaUzY66g4EFMwLa61YSGCpump",
+      "symbol": "BIG BRAIN",
+      "maxRun": 1,
+      "pct": 0.6006988798919058,
+      "elapsedHrs": 111.05726555555556
+    },
+    {
+      "mint": "CPcf58MNikQw2G23kTVWQevRDeFDpdxMH7KkR7Lhpump",
+      "symbol": "DOBBY",
+      "maxRun": 2,
+      "pct": 111279.41176470587,
+      "elapsedHrs": 10.057265555555556
+    },
+    {
+      "mint": "FigpSFRMZ1dvGhNxGUPt6QBDZbnDxgyR22HqAcVhpump",
+      "symbol": "CUBA",
+      "maxRun": 1,
+      "pct": -95.0299250826602,
+      "elapsedHrs": 101.05726555555556
+    },
+    {
+      "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
+      "symbol": "pippin",
+      "maxRun": 2,
+      "pct": 155240.08758016687,
+      "elapsedHrs": 62.05726555555555
+    },
+    {
+      "mint": "69G8CpUVZAxbPMiEBrfCCCH445NwFxH6PzVL693Xpump",
+      "symbol": "xavier",
+      "maxRun": 1,
+      "pct": -9.505126751598693,
+      "elapsedHrs": 92.05726555555556
+    },
+    {
+      "mint": "3h9eKz2GfhK5BAJfii6KjX1KX7LaC2u5ZSttR7M2pump",
+      "symbol": "ARAJ",
+      "maxRun": 1,
+      "pct": -99.94429128515719,
+      "elapsedHrs": 98.05726555555556
+    },
+    {
+      "mint": "G2kod4kXBappp8jxFSddbFixkrdE3MYKBZqr5jhrpump",
+      "symbol": "LILBABY",
+      "maxRun": 1,
+      "pct": 29.285811728559807,
+      "elapsedHrs": 86.05726555555556
+    },
+    {
+      "mint": "J1Wpmugrooj1yMyQKrdZ2vwRXG5rhfx3vTnYE39gpump",
+      "symbol": "WOULD",
+      "maxRun": 1,
+      "pct": 2.512516927908086,
+      "elapsedHrs": 82.05726555555556
+    },
+    {
+      "mint": "5Jr9hGmJgxBRjjF8XGcGgQzXUdsbpZNNMpigEv8Wpump",
+      "symbol": "MUSHU",
+      "maxRun": 2,
+      "pct": -6.378473511534692,
+      "elapsedHrs": 83.05726555555556
+    },
+    {
+      "mint": "ArUyEVWGCzZMtAxcPmNH8nDFZ4kMjxrMbpsQf3NEpump",
+      "symbol": "BAYC",
+      "maxRun": 1,
+      "pct": 0,
+      "elapsedHrs": 18.057265555555556
+    },
+    {
+      "mint": "2qdqePdCSnChfKVXdzHSpHuRMRstikgDuQtGNcRGpump",
+      "symbol": "SWOGE",
+      "maxRun": 1,
+      "pct": -56.79091098323339,
+      "elapsedHrs": 86.05726555555556
+    },
+    {
+      "mint": "7DWRAaAecR2bhPRUjg7VN6XqoXpRYCRqsq7W6t2Vpump",
+      "symbol": "BOB",
+      "maxRun": 1,
+      "pct": -98.64476452961944,
+      "elapsedHrs": 84.05726555555556
+    },
+    {
+      "mint": "9zgqrEUAAz5hrTAaqFdGKVLNjHYLHXmgRoVCw74apump",
+      "symbol": "Pscape",
+      "maxRun": 1,
+      "pct": -66.06563821924486,
+      "elapsedHrs": 99.05726555555556
+    },
+    {
+      "mint": "DKu9kykSfbN5LBfFXtNNDPaX35o4Fv6vJ9FKk7pZpump",
+      "symbol": "AVA",
+      "maxRun": 1,
+      "pct": -99.99302297244873,
+      "elapsedHrs": 77.05726555555556
+    },
+    {
+      "mint": "CY8WhdnbCFaPxteihJeFRGrVi2VwL8LF6fEXuUEFpump",
+      "symbol": "Zach",
+      "maxRun": 2,
+      "pct": -99.6603132666541,
+      "elapsedHrs": 59.05726555555555
+    },
+    {
+      "mint": "6Z17TYRxJtPvHSGh7s6wtcERgxHGv37sBq6B9Sd1pump",
+      "symbol": "0.000001",
+      "maxRun": 1,
+      "pct": 5.993222172454304,
+      "elapsedHrs": 108.05726555555556
+    },
+    {
+      "mint": "9So52ugZh2BLBT3f7p61947q91uQh2DyvbfyMDeRpump",
+      "symbol": "MUSKIT",
+      "maxRun": 1,
+      "pct": -0.46218731616461506,
+      "elapsedHrs": 64.05726555555556
+    },
+    {
+      "mint": "EiQFPuw5zgXQpLk5XSqvMtKTWjf5xiLRZdHftseDpump",
+      "symbol": "FORK",
+      "maxRun": 1,
+      "pct": 1277.9535196968325,
+      "elapsedHrs": 94.05726555555556
+    },
+    {
+      "mint": "B4ptaVsUe6YbtBwAS38WFeweSrVNfQLCcj9JRrtjU8vn",
+      "symbol": "SOLdiers",
+      "maxRun": 1,
+      "pct": -99.99804779890935,
+      "elapsedHrs": 84.05726555555556
+    },
+    {
+      "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+      "symbol": "ZEREBRO",
+      "maxRun": 1,
+      "pct": -98.5042884334079,
+      "elapsedHrs": 62.05726555555555
+    },
+    {
+      "mint": "BreuhVohXX5fv6q41uyb3sojtAuGoGaiAhKBMtcrpump",
+      "symbol": "hehe",
+      "maxRun": 2,
+      "pct": -3.8039034102488296,
+      "elapsedHrs": 39.05726555555555
+    },
+    {
+      "mint": "47ixSEoXn9KUnZ9FjCD78NSWDd4RxKUjcwSSYMSnpump",
+      "symbol": "NVIDIA",
+      "maxRun": 1,
+      "pct": 331.5881314729095,
+      "elapsedHrs": 105.05726555555556
+    },
+    {
+      "mint": "Tqj8yFmagrg7oorpQkVGYR52r96RFTamvWfth9bpump",
+      "symbol": "KINS",
+      "maxRun": 1,
+      "pct": -7.9171838652477,
+      "elapsedHrs": 99.05726555555556
+    },
+    {
+      "mint": "2TSVBXq29oD7CL2cSgfwbkURUwby3Mbe95Rvo7Repump",
+      "symbol": "FARTCOON",
+      "maxRun": 1,
+      "pct": -60.05262136864058,
+      "elapsedHrs": 81.05726555555556
+    },
+    {
+      "mint": "BP7YCdPC7GK9Wu28eFAMcbe5zd9j1c6q1HVadmi3pump",
+      "symbol": "JAI",
+      "maxRun": 1,
+      "pct": 0,
+      "elapsedHrs": 20.057265555555556
+    },
+    {
+      "mint": "FeH4kA7RCK3DpZ71yjQrUmV3dbGXGfDa19RtTw5cpump",
+      "symbol": "Odyssey",
+      "maxRun": 2,
+      "pct": -40.63998201892677,
+      "elapsedHrs": 25.057265555555556
+    },
+    {
+      "mint": "8tE7TqzBy2qR15rdtzioBEWN7R3xttf8oLKrAb96pump",
+      "symbol": "Larry ",
+      "maxRun": 1,
+      "pct": -3.1551605592197456,
+      "elapsedHrs": 111.05726555555556
+    },
+    {
+      "mint": "1VhhBYXeqMhwWd6S4uMrrMQaKbUCckf9aknVqDKpump",
+      "symbol": "Wikipede",
+      "maxRun": 2,
+      "pct": -99.9993250438995,
+      "elapsedHrs": 99.05726555555556
+    },
+    {
+      "mint": "2TUZYzHT2RX63xdwwhoukDaXdyRw6uKw71rnL2oLpump",
+      "symbol": "sebastian",
+      "maxRun": 2,
+      "pct": -44.281846679965795,
+      "elapsedHrs": 81.05726555555556
+    },
+    {
+      "mint": "2e7cB8kXpD35notrwh3enaVbsfnFarif4LRq2itmpump",
+      "symbol": "BRIX",
+      "maxRun": 1,
+      "pct": -36.13028854664542,
+      "elapsedHrs": 97.05726555555556
+    },
+    {
+      "mint": "6XjY7mBgYNEV8tk6NxybMF1RdkSuWopCSHW9ejJ5DHwn",
+      "symbol": "IMAGINE",
+      "maxRun": 1,
+      "pct": -12.208815038514246,
+      "elapsedHrs": 99.05726555555556
+    },
+    {
+      "mint": "6weTzoLKhoYGChmkhotrJhNKwZdB8TWBG7XG3qmGpump",
+      "symbol": "BISCOTTI",
+      "maxRun": 2,
+      "pct": -56.90391708500889,
+      "elapsedHrs": 93.05726555555556
+    },
+    {
+      "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+      "symbol": "ANSEM",
+      "maxRun": 1,
+      "pct": 5.673932404597587,
+      "elapsedHrs": 86.05726555555556
+    },
+    {
+      "mint": "8G5ayEsJF4Q7FEWEGeF4jtnUWZBEKCqhySTFQf9Ppump",
+      "symbol": "HeavyPulp",
+      "maxRun": 1,
+      "pct": -32.31585642916354,
+      "elapsedHrs": 98.05726555555556
+    },
+    {
+      "mint": "CBdCxKo9QavR9hfShgpEBG3zekorAeD7W1jfq2o3pump",
+      "symbol": "LUCE",
+      "maxRun": 1,
+      "pct": -2.9509903185190636,
+      "elapsedHrs": 94.05726555555556
+    },
+    {
+      "mint": "5EyGMW1wNxMj7YtVP54uBH6ktwpTNCvX9DDEnmcsHdev",
+      "symbol": "GNN",
+      "maxRun": 1,
+      "pct": 5.032463724852611,
+      "elapsedHrs": 37.05726555555555
+    },
+    {
+      "mint": "GJtJuWD9qYcCkrwMBmtY1tpapV1sKfB2zUv9Q4aqpump",
+      "symbol": "$RIF",
+      "maxRun": 1,
+      "pct": -3.1447025513661724,
+      "elapsedHrs": 93.05726555555556
+    },
+    {
+      "mint": "3Tf3RD5t45wQJF8uEYVXpR2M4wBiCaSNwUWENzVGpump",
+      "symbol": "Meowpin",
+      "maxRun": 2,
+      "pct": -1.162484813452065,
+      "elapsedHrs": 51.05726555555555
+    },
+    {
+      "mint": "DRtvTCzfiKGhCVREmBbZdN9sB8PHeq9KdRZ3VmFhpump",
+      "symbol": "ChiefPussy",
+      "maxRun": 2,
+      "pct": 47.70861593770093,
+      "elapsedHrs": 98.05726555555556
+    },
+    {
+      "mint": "8KQrCHdX2RbV6TvhDzAMwnG9k5WM7ZgEwq6B4KqUX6Wd",
+      "symbol": "CHARLESTON",
+      "maxRun": 1,
+      "pct": -10.502718687398644,
+      "elapsedHrs": 5.0572655555555555
+    },
+    {
+      "mint": "JDjprgWYuidVGfExWzMp7Z81K3T6Qsg5aJCnG6srRLGW",
+      "symbol": "BOL",
+      "maxRun": 1,
+      "pct": 0.6129896399967275,
+      "elapsedHrs": 12.057265555555556
+    },
+    {
+      "mint": "BHX4SUvAcchzxd3hPr1KH4w83tzu9QdbYwjyXdK7pump",
+      "symbol": "BUENO",
+      "maxRun": 1,
+      "pct": -2.4242738409966584,
+      "elapsedHrs": 83.05726555555556
+    }
+  ]
+}

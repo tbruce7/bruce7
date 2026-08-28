@@ -1,0 +1,46 @@
+{
+ "positions": {
+  "45ssPkUQs1ssbeDqxD2mZrMdJYAXF7GyQyhS5xDXuWC5": {
+   "poolAddress": "45ssPkUQs1ssbeDqxD2mZrMdJYAXF7GyQyhS5xDXuWC5",
+   "firstSeenAt": "2026-08-27T20:24:55.355Z",
+   "lastCheckedAt": "2026-08-27T20:40:02.311Z",
+   "lastCheckedMs": 1787863202311,
+   "lastStatus": "in_range",
+   "cumulativeFeeIncomeUsd": 1.013869079598384,
+   "currentIlUsd": -0.00008412645664319761,
+   "currentIlFrac": -8.412645664319761e-9,
+   "cumulativeRebalanceCostUsd": 0,
+   "rebalanceCount": 0,
+   "timeInRangeMs": 906956,
+   "timeOutOfRangeMs": 0,
+   "consecutiveOutOfRangeMs": 0,
+   "cycleCount": 20,
+   "netReturnEstimateUsd": 1.0137849531417409,
+   "feeIncomeAtLastHarvestUsd": 0,
+   "lastHarvestedMs": 1787862439718,
+   "lastHarvestedAt": "2026-08-27T20:27:19.718Z",
+   "harvestCount": 0
+  },
+  "31KrYUDzgEQhEgr1JSNVfHAknWACcF97CtUaU8enKQsy": {
+   "poolAddress": "31KrYUDzgEQhEgr1JSNVfHAknWACcF97CtUaU8enKQsy",
+   "firstSeenAt": "2026-08-27T20:24:55.847Z",
+   "lastCheckedAt": "2026-08-27T20:40:02.957Z",
+   "lastCheckedMs": 1787863202957,
+   "lastStatus": "in_range",
+   "cumulativeFeeIncomeUsd": 0.45972568919359535,
+   "currentIlUsd": -6.977709866928651e-11,
+   "currentIlFrac": -6.977709866928652e-15,
+   "cumulativeRebalanceCostUsd": 0,
+   "rebalanceCount": 0,
+   "timeInRangeMs": 907110,
+   "timeOutOfRangeMs": 0,
+   "consecutiveOutOfRangeMs": 0,
+   "cycleCount": 20,
+   "netReturnEstimateUsd": 0.4597256891238183,
+   "feeIncomeAtLastHarvestUsd": 0,
+   "lastHarvestedMs": 1787862440235,
+   "lastHarvestedAt": "2026-08-27T20:27:20.235Z",
+   "harvestCount": 0
+  }
+ }
+}

@@ -1,0 +1,64 @@
+{
+ "startedAt": "2026-08-05T20:36:29.037Z",
+ "solUsdAtStart": 74,
+ "books": {
+  "0.01": {
+   "capitalSol": 2502.659718141086,
+   "openPositions": {
+    "FaL1PFQhNo4JAGaQKSnKurWeNtpexqEAduQjR4H6pump": {
+     "entryPriceSolPerToken": 0.0000025569253946859053,
+     "sizeSol": 0.20270270270270271,
+     "entryTs": "2026-08-05T21:30:55.690Z",
+     "entrySig": "cDnuaQmq3qEmwTGP3gq6dAaY5y4DNVozp7muJjfV2YqFxC1GnkmPeUa7ppMuecwwKj8nghEdve55RSQZuN8Cztv"
+    },
+    "Cg1hswfyVfnFaKHSEVyNdFWEj1bmnZoA8ZnWLVbApump": {
+     "entryPriceSolPerToken": 0.0000033431298915238775,
+     "sizeSol": 0.20270270270270271,
+     "entryTs": "2026-08-05T21:41:46.490Z",
+     "entrySig": "56sr8ucLMPo6HT4p4oMoGWkjfSSc8EFpGg7zibZcJmbkf4gw11GNYZ7Wn64CqCkAQ7LYBh43tsD8eCm6pS3y1xHg"
+    },
+    "5urBgM9GDx2WKrQppk7sMmzrGZFftsRyxVgzxFTbpump": {
+     "entryPriceSolPerToken": 1.2030268899503988e-7,
+     "sizeSol": 25.026597181410864,
+     "entryTs": "2026-08-05T22:05:56.374Z",
+     "entrySig": "63YnQNJVWJeSffrUSYgZXnnFF2SitGYWthKrycaWCyXXx5kvkX8oW2xeF5h3LPq5gmViLPqa2iHAmH4TdkcGkfBY"
+    }
+   },
+   "closedCount": 2,
+   "totalPnlSol": 2482.389447870816
+  },
+  "0.02": {
+   "capitalSol": 9129.925283525778,
+   "openPositions": {
+    "FaL1PFQhNo4JAGaQKSnKurWeNtpexqEAduQjR4H6pump": {
+     "entryPriceSolPerToken": 0.0000025569253946859053,
+     "sizeSol": 0.40540540540540543,
+     "entryTs": "2026-08-05T21:30:55.690Z",
+     "entrySig": "cDnuaQmq3qEmwTGP3gq6dAaY5y4DNVozp7muJjfV2YqFxC1GnkmPeUa7ppMuecwwKj8nghEdve55RSQZuN8Cztv"
+    },
+    "Cg1hswfyVfnFaKHSEVyNdFWEj1bmnZoA8ZnWLVbApump": {
+     "entryPriceSolPerToken": 0.0000033431298915238775,
+     "sizeSol": 0.40540540540540543,
+     "entryTs": "2026-08-05T21:41:46.490Z",
+     "entrySig": "56sr8ucLMPo6HT4p4oMoGWkjfSSc8EFpGg7zibZcJmbkf4gw11GNYZ7Wn64CqCkAQ7LYBh43tsD8eCm6pS3y1xHg"
+    },
+    "5urBgM9GDx2WKrQppk7sMmzrGZFftsRyxVgzxFTbpump": {
+     "entryPriceSolPerToken": 1.2030268899503988e-7,
+     "sizeSol": 182.59850567051555,
+     "entryTs": "2026-08-05T22:05:56.374Z",
+     "entrySig": "63YnQNJVWJeSffrUSYgZXnnFF2SitGYWthKrycaWCyXXx5kvkX8oW2xeF5h3LPq5gmViLPqa2iHAmH4TdkcGkfBY"
+    }
+   },
+   "closedCount": 2,
+   "totalPnlSol": 9109.655013255508
+  }
+ },
+ "seenSigs": [
+  "cDnuaQmq3qEmwTGP3gq6dAaY5y4DNVozp7muJjfV2YqFxC1GnkmPeUa7ppMuecwwKj8nghEdve55RSQZuN8Cztv",
+  "56sr8ucLMPo6HT4p4oMoGWkjfSSc8EFpGg7zibZcJmbkf4gw11GNYZ7Wn64CqCkAQ7LYBh43tsD8eCm6pS3y1xHg",
+  "3Kz38SMo8FqSpw948P95iNp36ehcikAjrGKxhHfv74KYLQfbFotM3v45TLFsR9a9ZJBCkf5WruqNtppUWTAj3AdC",
+  "5yq4Gw4EWek3Q111zzTxzfFZpkx35sSTGkgagbBHyCKj3NgWFRWTffR6NFPaL1GESk3k4ASNFCvrtNKUcBc45Jz4",
+  "3ZwsZ97W3Bk3V9GRvXSqFujGNg5gPieQ8ABVgaXW7rH4Auab7TnhARDivrUds6euSMW1DTyicUcgHe52EaVRV6Q4",
+  "63YnQNJVWJeSffrUSYgZXnnFF2SitGYWthKrycaWCyXXx5kvkX8oW2xeF5h3LPq5gmViLPqa2iHAmH4TdkcGkfBY"
+ ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "engine",
+  "version": "1.0.0",
+  "description": "General-purpose, strategy-agnostic execution infrastructure. Genuinely new, isolated from `detector/` (the wallet-hunting/research project) — this will eventually run on a dedicated VPS, but everything here runs locally for now, DRY RUN only.",
+  "main": "run.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "@coral-xyz/anchor": "^0.29.0",
+    "@kamino-finance/klend-sdk": "^10.0.0",
+    "@solana/web3.js": "^1.98.4",
+    "rpc-websockets": "^7.5.1"
+  }
+}

@@ -1,0 +1,37 @@
+# Secrets -- never commit
+.env
+**/.env
+*.env
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+__pycache__/
+*.pyc
+
+# Logs (large, high-churn, not meant to be version-controlled)
+detector/logs/
+engine/logs/
+engine/lp/logs/
+*.log
+*.jsonl
+bruce.log
+
+# Live/high-churn state -- these change every few seconds while the engine
+# runs and are not meaningful to diff commit-to-commit; the .md findings
+# files (TIER_FINDINGS.md, RULEBOOK.md, ENGINE_FINDINGS.md) are the real
+# durable record and ARE tracked.
+engine/state/
+detector/*_state.json
+detector/*.bak
+detector/*.bak.*
+detector/wallet_intel.json.*.bak
+
+# Anything that looks like a real keypair/wallet secret, wherever it appears
+*keypair*.json
+*private_key*
+
+# OS/editor cruft
+.DS_Store
+Thumbs.db

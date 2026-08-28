@@ -1,0 +1,23 @@
+{
+ "1500": {
+  "startUsd": 1500,
+  "capitalUsd": 1500.2923757600913,
+  "closedCount": 10,
+  "totalPnlUsd": 0.2923757600912497,
+  "openPositions": {}
+ },
+ "50000": {
+  "startUsd": 50000,
+  "capitalUsd": 50009.98049175299,
+  "closedCount": 10,
+  "totalPnlUsd": 9.980491752994746,
+  "openPositions": {}
+ },
+ "500000": {
+  "startUsd": 500000,
+  "capitalUsd": 500099.8702277696,
+  "closedCount": 10,
+  "totalPnlUsd": 99.87022776962513,
+  "openPositions": {}
+ }
+}
