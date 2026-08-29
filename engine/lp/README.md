@@ -601,6 +601,254 @@ provisional) FLP.1 leg and the (highest-APR but TVL-capped) Raydium pool.
 No wallet, signer, instruction-building, or `simulateTransaction`/broadcast code exists in this
 file at all -- pure HTTP GET (via the two existing tools' exported fetchers) + math.
 
+## Portfolio allocator -- dynamic DefiTuna capacity sliver (2026-08-28, same day): optional 9th venue
+
+`portfolio_allocator.js` now optionally routes a small, capacity-sized "DefiTuna leverage sliver"
+into the recommended allocation, on top of the unchanged 8-venue (4 CLMM + 3 passive + waterfall)
+logic above. This generalizes the earlier single-market SOL/HYPE borrow-capacity finding
+("DEFITUNA -- ILLUSTRATIVE LEVERAGED RETURN MATH..." in `engine/ENGINE_FINDINGS.md`, real ~$1,157
+of SOL borrow headroom -> ~$1,129 max equity on that one market) into a real, dynamic, every-run
+scan of ALL live DefiTuna markets for whichever one currently has the most usable capacity, since
+this number is not static -- it moves constantly as other real users borrow/repay.
+
+**New file: `engine/lp/defituna_capacity_scan.js`** -- real, read-only, standalone module (also
+runnable directly: `node engine/lp/defituna_capacity_scan.js`) that fetches ALL live DefiTuna
+markets and vaults from DefiTuna's own real, live, public, unauthenticated REST API
+(`api.defituna.com/api/v1/markets` and `/vaults` -- the same authoritative source tonight's
+SOL/HYPE research already cross-verified against a direct `getProgramAccounts` decode via
+`defituna_markets_research.js`/`defituna_vaults_research.js`, reused here rather than
+re-implemented), computes real current available borrow headroom per market/side
+(`borrow_limit - borrowed_funds`, both already USD-resolved by DefiTuna's API), and the real
+implied max new equity openable at that market's real max leverage using the same disclosed 50/50
+borrow-split-by-USD approximation as the SOL/HYPE precedent. Markets are ranked descending by real
+usable capacity; `scanDefiTunaCapacity()` returns the full ranked list plus the single best real
+candidate. A live scan (2026-08-28) found 116 total real DefiTuna markets, 21 usable (enabled,
+leverage > 1x); the best-capacity market that run had ~$33,509 of real implied max new equity at
+5.05x leverage / 87.5% liquidation threshold -- a different market than the SOL/HYPE one originally
+investigated, confirming the "most usable capacity right now" market genuinely varies and isn't
+hardcoded to SOL/HYPE.
+
+**Why the REST API and not a fresh on-chain decode**: the on-chain `Market` account's own
+`borrowLimitA`/`borrowLimitB` fields are mostly `u64::MAX` ("unlimited" at the account level) --
+tonight's research already established the real binding constraint is DefiTuna's own per-market
+`borrow_limit`/`borrowed_funds` figures as resolved by their API (independently cross-verified this
+session against the raw on-chain fields). Reusing that same real, already-vetted source for a
+full-market scan is more correct than re-deriving USD figures from undocumented raw fixed-point
+scales.
+
+**Sizing/risk-limiting rules (real, disclosed, in `portfolio_allocator.js`)**:
+1. The sliver is carved off the TOP of total requested capital, before the existing 60/40
+   CLMM/passive sleeve split -- the remainder flows through the unchanged 8-venue logic.
+2. Sized to the SMALLER of (a) the real capacity-implied max equity at the best market's real max
+   leverage, or (b) **1% of total requested capital** (`DEFITUNA_SLIVER_MAX_FRAC_OF_TOTAL`) -- a
+   real, disclosed risk-limiting choice on top of the hard capacity cap, not merely a capacity
+   constraint: even when a market shows $30k+ of real capacity, this project will not route more
+   than 1% of the user's capital into a protocol with DefiTuna's disclosed, unresolved ~$580K
+   2026-07-16 exploit and no public reimbursement plan as of last check.
+3. If the resulting equity is below **$50** (`DEFITUNA_SLIVER_MIN_USD`), the sliver is skipped
+   entirely -- not worth the leverage/liquidation/exploit-history risk for a trivial dollar amount.
+4. Net return = real gross fee return (leveraged position size x the underlying pool's own live
+   24h-fees/TVL proxy) minus real borrow cost (`(maxLeverage-1)/2 x equity`, borrowed per side, at
+   that side's real live vault `borrow_apy`) -- same disclosed methodology as the SOL/HYPE
+   precedent, generalized to whichever market wins the scan.
+
+**Console disclosure**: the sliver prints in its own clearly-marked block, BEFORE the 8 standard
+venue rows, with an explicit multi-line ⚠️ warning distinct from every other row: leverage +
+liquidation threshold, DefiTuna's disclosed unresolved exploit history, and that the allocation is
+capacity-constrained and will vary run to run. It is also labeled `⚠️ LEVERAGED` in the allocation
+table so it can never be mistaken for a risk-equivalent venue to the other 8.
+
+**Real-tested 2026-08-28** at $10,000 / $100,000 / $1,000,000 (live data, single run each; DefiTuna
+best-capacity market that run: `GVpfbqj7Bwhy9FnxhNcmqwzcascf9N2fPd6ZXqNeA2Lb`, real ~$33,508 capacity
+at 5.05x / 87.5% liquidation threshold -- capacity exceeded the 1%-of-total risk cap at all three
+sizes tested, so the risk cap (not raw capacity) bound in every run, honestly reported as such):
+
+| Total capital | DefiTuna sliver equity | Sliver leveraged position | Sliver net APR | Sliver $/day | Binding constraint |
+|---|---|---|---|---|---|
+| $10,000 | $100.00 (1.00%) | $505.00 | 717.12% | $1.96 | 1%-of-total risk cap |
+| $100,000 | $1,000.00 (1.00%) | $5,050.00 | 717.12% | $19.65 | 1%-of-total risk cap |
+| $1,000,000 | $10,000.00 (1.00%) | $50,500.00 | 717.12% | $196.47 | 1%-of-total risk cap |
+
+The sliver's very high illustrative net APR reflects this specific market's real, live, near-zero
+(~0.13%) blended borrow APY at the time of the test (low real utilization on both vaults) -- a
+real, disclosed, point-in-time snapshot, not a guaranteed or typical figure; borrow APYs on DefiTuna
+are utilization-driven and will rise as more real borrowing occurs. No test forced a skip -- had
+capacity or the risk-capped size fallen below $50, the honest result would have been "SKIPPED" and
+is reported as such in the console output, not hidden.
+
+## Portfolio allocator -- CORRELATED-CLUSTER exposure cap (2026-08-29, same day)
+
+`portfolio_allocator.js` now enforces a real, disclosed, ADDITIONAL cap on COMBINED exposure across
+CLMM pools whose underlying price action is measurably correlated -- layered on top of, not
+replacing, the existing per-pool caps (`MAX_CLMM_SLEEVE_SHARE` 40% of sleeve, `MAX_CLMM_TVL_SHARE`
+5% of a pool's own live TVL). The gap this closes: a pool could individually pass both existing
+caps while still moving in lockstep with other pools during a shared macro-crypto drawdown, so the
+portfolio's real aggregate risk was previously understated by looking at pools one at a time.
+
+**Real, measured basis** -- `engine/ENGINE_FINDINGS.md`'s "PORTFOLIO VENUE CORRELATION ANALYSIS"
+(2026-08-29), a real Pearson correlation of |daily % move| across 29 real, aligned days
+(2026-08-01 to 2026-08-29, CoinGecko, no library, computed directly):
+
+| | SOL (Meteora) | cbBTC-proxy BTC | whETH-proxy ETH | HYPE | PUMP |
+|---|---|---|---|---|---|
+| **SOL (Meteora)** | 1.000 | 0.715 | 0.738 | 0.645 | -0.079 |
+| **cbBTC-proxy BTC (Orca SOL/cbBTC)** | 0.715 | 1.000 | 0.826 | 0.677 | 0.238 |
+| **whETH-proxy ETH (Orca SOL/whETH)** | 0.738 | 0.826 | 1.000 | 0.872 | 0.052 |
+| **HYPE (Orca SOL/HYPE)** | 0.645 | 0.677 | 0.872 | 1.000 | 0.136 |
+| **PUMP (Raydium WSOL/PUMP)** | -0.079 | 0.238 | 0.052 | 0.136 | 1.000 |
+
+Orca SOL/HYPE, Orca SOL/cbBTC, Orca SOL/whETH, and Meteora SOL/USDC are pairwise 0.645-0.872 with
+each other (all driven by shared SOL/BTC/ETH macro-crypto co-movement -- each pool's non-SOL leg is
+itself a major-crypto asset whose price tracks SOL's own) -- these 4 form the real, disclosed
+**CORRELATED CLUSTER** (`CLUSTER_POOL_NAMES` in `portfolio_allocator.js`). Raydium WSOL/PUMP is
+-0.079 to 0.238 against every one of the four -- near-zero to weak, a real, measured, genuine
+diversifier, and is explicitly EXCLUDED from the cluster cap.
+
+**The cap**: the cluster's combined allocation may not exceed **45% of TOTAL portfolio capital**
+(`MAX_CORRELATED_CLUSTER_SHARE_OF_TOTAL`, not just the CLMM sleeve). Reasoning, disclosed in code:
+at the default 60/40 CLMM/passive split, an uncapped cluster could in principle approach the entire
+60% CLMM sleeve, meaning a single shared SOL/BTC/ETH drawdown could hit the majority of the
+portfolio's capital simultaneously; 45% of TOTAL leaves a real majority (>=55%) of capital
+structurally outside the cluster's shared risk factor (the passive sleeve plus the diversifier
+pool). A real, chosen, disclosed number, not a formal VaR output -- picked so a simultaneous bad day
+across all 4 correlated pools cannot, by construction, dominate the portfolio's outcome.
+
+**Enforcement**: a real, additional waterfall pass (`applyCorrelatedClusterCap()`), applied AFTER
+the existing per-pool `allocateClmmSleeve()` result, not a warning-only check. If combined cluster
+exposure exceeds the cap, the excess is scaled proportionally off the 4 cluster pools (preserving
+their relative in-cluster weighting) and routed in real, disclosed priority order: (1) first to
+Raydium WSOL/PUMP, up to ITS OWN existing per-pool cap (never bypassed); (2) any remainder to the
+passive-yield sleeve (JLP/Kamino/FLP.1) -- structurally uncorrelated by construction, since passive
+venues are not CLMM price positions at all. Both the combined cluster exposure and whether the cap
+is binding are printed every run, in a dedicated console block, before any venue-level output.
+
+**Real-tested 2026-08-29** at $50,000 / $250,000 / $1,000,000 (live data, single run each):
+
+| Total capital | Cluster exposure BEFORE cap | Cap (45% of total) | Binding? | Cluster exposure AFTER cap | Excess routed |
+|---|---|---|---|---|---|
+| $50,000 | $18,268.89 (36.54%) | $22,500.00 | No | $18,268.89 (36.54%) | -- |
+| $250,000 | $92,878.67 (37.15%) | $112,500.00 | No | $92,878.67 (37.15%) | -- |
+| $1,000,000 | $532,277.87 (53.23%) | $450,000.00 | **YES** | $450,000.00 (45.00%) | $82,277.87, all to passive sleeve (Raydium WSOL/PUMP was already pinned at its own 5%-of-TVL cap, so it had zero headroom to absorb any of the excess this run) |
+
+At $1,000,000 this is a real, concrete BEFORE/AFTER effect: the uncapped-cluster logic (the
+allocation `allocateClmmSleeve()` alone produces) would have put **$532,277.87 (53.23% of total)**
+into the 4 correlated pools combined; the new cluster-capped version actually allocates
+**$450,000.00 (45.00% of total)** to that same cluster, with the $82,277.87 difference landing in
+JLP/Kamino/FLP.1 instead. At $50k/$250k the cap does not bind (cluster naturally sits at
+36.54%/37.15% of total under the existing per-pool caps at these smaller sizes) -- reported
+honestly as non-binding rather than forced to trigger.
+
+No wallet, signer, instruction-building, or `simulateTransaction`/broadcast code exists anywhere in
+this change -- pure math on top of the same already-fetched live snapshot, no new network calls.
+
+No wallet, signer, instruction-building, or `simulateTransaction`/broadcast code exists in
+`defituna_capacity_scan.js` or the new `computeDefiTunaSliver()` in `portfolio_allocator.js` --
+pure HTTP GET (DefiTuna's own public REST API) + math, same safety posture as every other file in
+this directory.
+
+## Portfolio allocator -- CLUSTER-CAP REDISTRIBUTION RE-PRIORITIZED, KAMINO FIRST / JLP LAST (2026-08-29, same day, direct follow-on)
+
+The cluster-cap section above originally routed any overflow that didn't fit in Raydium WSOL/PUMP
+to "the passive-yield sleeve (JLP/Kamino/FLP.1)" as one undifferentiated group, on the STRUCTURAL
+ASSUMPTION that all three passive venues are equally uncorrelated with the CLMM cluster simply
+because none of them are CLMM price positions. `engine/ENGINE_FINDINGS.md`'s "PASSIVE SLEEVE
+CORRELATION -- EMPIRICAL VERIFICATION" (2026-08-29) tested that assumption with real historical
+data (29 real aligned days) and found it does NOT hold uniformly:
+
+- **JLP**: real measured r = **0.984** vs SOL itself, **0.62-0.85** vs the cluster's BTC/ETH/HYPE
+  proxies -- strongly, positively correlated. JLP is the counterparty to leveraged crypto perps
+  traders, so its NAV moves WITH the same SOL/BTC/ETH/HYPE macro-crypto factor the cluster cap
+  exists to diversify away from. Routing overflow here does NOT meaningfully reduce cluster-driven
+  risk.
+- **Kamino**: real measured r = **-0.06 to 0.03** vs the same proxies -- effectively zero, genuinely
+  independent (lending-interest/utilization-driven, economically distinct from CLMM price swings or
+  JLP's perps-counterparty NAV). A real diversifier for cluster-cap purposes.
+- **FLP.1**: no real historical data available to compute a correlation coefficient at all (an
+  already-established, disclosed limitation). Unverified, not assumed-safe.
+
+**Fix**: `applyCorrelatedClusterCap()` in `portfolio_allocator.js` now routes passive-sleeve
+overflow in real, measured priority order via `routePassiveOverflowByPriority()` /
+`PASSIVE_OVERFLOW_PRIORITY`:
+
+1. **Kamino first** -- real, measured, genuinely uncorrelated -- up to its own real allocation cap.
+2. **FLP.1 second** -- real, but unverified correlation, disclosed in both code comments and console
+   output as "not confirmed safe," not treated as equally trusted as Kamino -- up to its own cap.
+3. **JLP last** -- real, measured, strongly correlated -- only receives overflow if Kamino and FLP.1
+   are already at their own real capacity/allocation limits. If any overflow does land in JLP, the
+   console prints a visible warning that this does not provide the intended diversification benefit,
+   citing the real r=0.984/0.62-0.85 figures.
+
+The 45% cluster threshold, the per-pool caps, and the Raydium WSOL/PUMP diversifier priority-1
+routing are all UNCHANGED -- this only re-prioritizes redistribution WITHIN the passive sleeve once
+overflow reaches it.
+
+**Real-tested 2026-08-29** at $50,000 / $250,000 / $1,000,000 (live data, single run each, same day
+as the original cluster-cap test, live data may have shifted slightly run to run):
+
+| Total capital | Cluster exposure BEFORE cap | Binding? | Excess | Routed to |
+|---|---|---|---|---|
+| $50,000 | $18,307.76 (36.62%) | No | -- | -- |
+| $250,000 | $93,025.31 (37.21%) | No | -- | -- |
+| $1,000,000 | $531,872.43 (53.19%) | **YES** | $81,872.43 | **100% to Kamino** ($161,072.43 total, still under its own cap -- no spillover to FLP.1 or JLP) |
+
+At $1,000,000, the real $81,872.43 overflow (close to the original test's ~$82,277.87, small
+live-data drift) now lands entirely in Kamino instead of being split generically across "the passive
+sleeve." Kamino's post-overflow allocation ($161,072.43) stayed below its own cap this run, so JLP
+and FLP.1 received none of the overflow and the "JLP overflow does not reduce cluster risk" warning
+did not fire -- expected, and reported honestly rather than assumed.
+
+No wallet, signer, instruction-building, or `simulateTransaction`/broadcast code exists anywhere in
+this change -- pure math on top of the same already-fetched live snapshot, no new network calls.
+
+## DefiTuna standalone calculator -- USER-REQUESTED, NO DIVERSIFICATION CAP (2026-08-28, same day): `defituna_standalone_calculator.js`
+
+Built at the user's explicit, informed request as a differently-configured ALTERNATIVE to
+`computeDefiTunaSliver()` above -- the user understood that `portfolio_allocator.js` deliberately
+caps DefiTuna at 1% of total capital as a risk-management choice, and explicitly asked to see the
+other version: what depositing a chosen amount directly and ENTIRELY into DefiTuna leverage looks
+like, standalone, not as a small slice of a diversified base. This does NOT modify or replace
+`computeDefiTunaSliver()`'s 1% cap logic anywhere -- it is a new, separate, standalone tool.
+
+Standalone CLI: `node engine/lp/defituna_standalone_calculator.js <capitalUsd>`. Reuses
+`scanDefiTunaCapacity()` unmodified for the real, live best-capacity market scan, and the same
+disclosed gross-fee-APR-proxy-minus-real-borrow-cost methodology as `computeDefiTunaSliver()` for
+net return. The ONLY limit applied to the requested capital is the market's own real, live, current
+available capacity (`maxNewEquityUsd`) -- no 1%-of-total policy cap. If requested capital exceeds
+real available capacity, the result is reported as CAPACITY-LIMITED (a real market constraint, not
+a policy choice), and the excess is explicitly disclosed as UNDEPLOYED/UNUSED -- this tool, unlike
+`portfolio_allocator.js`, has no other venue to redirect leftover capital to.
+
+Risk numbers (real leverage, real liquidation threshold, real adverse-move-to-liquidation
+distance, real live 24h volatility context for the underlying pair) are computed and printed with
+no cap softening them, plus a prominent, un-buried statement that because this tool has no
+diversification, a liquidation event or a repeat of DefiTuna's real, unresolved ~$580K exploit
+(2026-07-16, no public reimbursement plan as of last check) would put 100% of the deployed capital
+at risk, not a small percentage.
+
+**Real-tested 2026-08-28** at $1,000 / $10,000 / $30,000 / $100,000 (best-capacity market that run:
+`GVpfbqj7Bwhy9FnxhNcmqwzcascf9N2fPd6ZXqNeA2Lb`, real ~$33,505 capacity at 5.05x leverage / 87.50%
+liquidation threshold; real live 24h DexScreener volatility on the underlying pair was 3.66%):
+
+| Requested capital | Deployed | Capacity-limited? | Leveraged position | Net APR | Net $/day | Liquidation trigger move | Liquidation buffer vs. 24h vol |
+|---|---|---|---|---|---|---|---|
+| $1,000 | $1,000.00 (100%) | No | $5,050.00 | 692.17% | $18.96 | 8.35% | 2.28x |
+| $10,000 | $10,000.00 (100%) | No | $50,500.00 | 692.17% | $189.63 | 8.35% | 2.28x |
+| $30,000 | $30,000.00 (100%) | No | $151,500.00 | 692.17% | $568.90 | 8.35% | 2.28x |
+| $100,000 | $33,505.15 (33.5%) | **Yes** -- $66,494.85 undeployed/unused | $169,201.02 | 692.17% | $635.37 | 8.35% | 2.28x |
+
+The very high illustrative net APR reflects this market's real, live, near-zero (~0.13%/0.14%)
+blended borrow APY at test time (low real vault utilization) -- a real, disclosed, point-in-time
+snapshot that will change with borrow-side utilization, not a guaranteed or typical figure.
+
+**This tool answers "what would it look like," not "you should do this."** The project's standing
+recommendation -- do not fund DefiTuna given its unresolved exploit and thin scale -- is UNCHANGED.
+
+No wallet, signer, instruction-building, or `simulateTransaction`/broadcast code exists in
+`defituna_standalone_calculator.js` -- pure HTTP GET (via `scanDefiTunaCapacity()`'s and
+`capital_calculator.js`'s own existing fetch functions, not reimplemented) plus math, same safety
+posture as every other file in this directory. `portfolio_allocator.js`'s 1% cap logic was not
+touched.
+
 ## CLMM wider pool re-sweep (2026-08-27, same day): current 4 pools re-checked against 61 live candidates
 
 A genuine, real-live re-sweep (see "CLMM WIDER POOL RE-SWEEP -- CURRENT METHODOLOGY" in

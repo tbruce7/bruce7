@@ -14,6 +14,7 @@ __pycache__/
 detector/logs/
 engine/logs/
 engine/lp/logs/
+engine/watchers/logs/
 *.log
 *.jsonl
 bruce.log
@@ -24,6 +25,7 @@ bruce.log
 # durable record and ARE tracked.
 engine/state/
 engine/lp/state/
+engine/watchers/state/
 detector/*_state.json
 detector/*.bak
 detector/*.bak.*
